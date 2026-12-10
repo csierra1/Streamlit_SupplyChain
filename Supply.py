@@ -148,18 +148,18 @@ def main():
 
     with overview:
         left,right = st.columns(2)
-        left.st.plotly_chart(market_chart(view_late_loss,"Order Region","Market","Department Name","Benefit/Loss per Region"), width = "stretch")
+        left.plotly_chart(market_chart(view_late_loss,"Order Region","Market","Department Name","Benefit/Loss per Region"), width = "stretch")
 
-        right.st.plotly_chart(market_chart(view_late_loss,"Order Country","Market","Department Name","Benefit/Loss per Order Country"),width = "stretch")
+        right.plotly_chart(market_chart(view_late_loss,"Order Country","Market","Department Name","Benefit/Loss per Order Country"),width = "stretch")
         
         container = st.container(border = False)
-        container.st.plotly_chart(date_chart(view_late_loss,"Order date","Order Country","Department Name","Orders by Order country"))
+        container.plotly_chart(date_chart(view_late_loss,"Order date","Order Country","Department Name","Orders by Order country"))
         
         container = st.container(border = False)
-        container.st.plotly_chart(supply_chart(view_late_loss,"Shipping Mode","Delay_days","Department Name", "Orders by Shipping Mode and delay"))
+        container.plotly_chart(supply_chart(view_late_loss,"Shipping Mode","Delay_days","Department Name", "Orders by Shipping Mode and delay"))
         
         container = st.container(border = False)
-        container.st.plotly_chart(supply_chart(view_late_loss,"Customer Segment","Delay_days","Department Name", "Orders by Customer Segment and delay"))
+        container.plotly_chart(supply_chart(view_late_loss,"Customer Segment","Delay_days","Department Name", "Orders by Customer Segment and delay"))
             
             
     with details:
