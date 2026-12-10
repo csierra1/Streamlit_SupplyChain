@@ -68,15 +68,18 @@ def cal_kpis(view,view_late, view_late_loss):
 
 def market_chart(frame, var1, var2, var3, title):
     group = frame.groupby([var1,var3,var2]).agg(Count = ("Type", "count"),Profit = ("Benefit per order", "sum")).sort_values(by = var2, ascending=False).reset_index() # TODO: Complete this
-    return px.scatter(group, y=var1, x="Profit", color = var2, hover_data= ["Count",var3],title = title)
+    fig = px.scatter(group, y=var1, x="Profit", color = var2, hover_data= ["Count",var3],title = title)
+    return st.plotly_chart(fig)
 
 def date_chart(frame, var1, var2, var3, title):
     group = frame.groupby([var1,var3,var2]).agg(Count = ("Type", "count"),Profit = ("Benefit per order", "sum")).reset_index() # TODO: Complete this
-    return px.scatter(group, x=var1, y="Profit", color = var2, hover_data= ["Count", var3],title = title)
+    fig2 = px.scatter(group, x=var1, y="Profit", color = var2, hover_data= ["Count", var3],title = title)
+    return st.plotly_chart(fig2)
 
 def supply_chart(frame, var1, var2, var3, title):
     group = frame.groupby([var1,var3,var2]).agg(Count = ("Type", "count"),Profit = ("Benefit per order", "sum")).sort_values(by = var2, ascending =False).reset_index() # TODO: Complete this
-    return px.bar(group, x=var1, y="Profit", color = var2, hover_data= ["Count", var3],title = title)
+    fig3 =  px.bar(group, x=var1, y="Profit", color = var2, hover_data= ["Count", var3],title = title)
+    return st.plotly_chart(fig3)
 
 def main():
     st.set_page_config(page_title = "DataCoGlobal",layout = "wide")
